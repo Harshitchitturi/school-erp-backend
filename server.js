@@ -1,0 +1,70 @@
+const express = require('express');
+const path = require('path');
+const cors = require('cors');
+require('dotenv').config();
+
+const authRoutes = require('./routes/auth');
+const studentRoutes = require('./routes/students');
+const teacherRoutes = require('./routes/teachers');
+const announcementRoutes = require('./routes/announcements');
+const attendanceRoutes = require('./routes/attendance');
+const feesRoutes = require('./routes/fees');
+const examRoutes = require('./routes/exams');
+const notificationRoutes = require('./routes/notifications');
+const uploadRoutes = require('./routes/uploads');
+const questionRoutes = require('./routes/questionpapers');
+const answerRoutes = require('./routes/answersheets');
+const parentNotifRoutes = require('./routes/parentnotifications');
+const hourlyAttendRoutes = require('./routes/hourly-attendance');
+const subjectRoutes = require('./routes/subjects');
+const calendarRoutes = require('./routes/calendar');
+const internalMarkRoutes = require('./routes/internal-marks');
+const leaveRoutes = require('./routes/leave');
+const grievanceRoutes = require('./routes/grievances');
+const achievementRoutes = require('./routes/achievements');
+const feedbackRoutes = require('./routes/feedback');
+const bookRoutes = require('./routes/books');
+const lmsRoutes = require('./routes/lms');
+const outpassRoutes = require('./routes/outpass');
+const paymentRoutes = require('./routes/payments');
+const aiRoutes = require('./routes/ai');
+const meetingRoutes = require('./routes/meetings');
+
+const app = express();
+app.use(cors());
+app.use(express.json({ limit: '50mb' }));
+
+app.use('/uploads', express.static('uploads'));
+
+app.use('/api/auth', authRoutes);
+app.use('/api/students', studentRoutes);
+app.use('/api/teachers', teacherRoutes);
+app.use('/api/announcements', announcementRoutes);
+app.use('/api/attendance/hourly', hourlyAttendRoutes);
+app.use('/api/attendance', attendanceRoutes);
+app.use('/api/fees', feesRoutes);
+app.use('/api/exams', examRoutes);
+app.use('/api/notifications', notificationRoutes);
+app.use('/api/uploads', uploadRoutes);
+app.use('/api/questionpapers', questionRoutes);
+app.use('/api/answersheets', answerRoutes);
+app.use('/api/parent-notifications', parentNotifRoutes);
+app.use('/api/subjects', subjectRoutes);
+app.use('/api/calendar', calendarRoutes);
+app.use('/api/internal-marks', internalMarkRoutes);
+app.use('/api/leave', leaveRoutes);
+app.use('/api/grievances', grievanceRoutes);
+app.use('/api/achievements', achievementRoutes);
+app.use('/api/feedback', feedbackRoutes);
+app.use('/api/books', bookRoutes);
+app.use('/api/lms', lmsRoutes);
+app.use('/api/outpass', outpassRoutes);
+app.use('/api/payments', paymentRoutes);
+app.use('/api/ai', aiRoutes);
+app.use('/api/meetings', meetingRoutes);
+
+const PORT = process.env.PORT || 5000;
+const HOST = process.env.HOST || '0.0.0.0';
+app.listen(PORT, HOST, () => {
+  console.log(`Server running on http://${HOST}:${PORT}`);
+});
